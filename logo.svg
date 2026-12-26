@@ -1,8 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="15 25 230 130" width="920" height="520" role="img" aria-label="ES Metis geographic connection mark">
-  <path d="M30 40.464684 L98.800888 105.709084 L230 139.535316 M98.800888 105.709084 L36.402663 137.127252" fill="none" stroke="#d08c4a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-  <g fill="#d08c4a">
-    <circle cx="30" cy="40.464684" r="13"/>
-    <circle cx="36.402663" cy="137.127252" r="13"/>
-    <circle cx="230" cy="139.535316" r="13"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 24 232 132" width="928" height="528" role="img" aria-label="ES Metis geographic connection mark">
+  <g stroke-linecap="round" stroke-width="13">
+    <path d="M98.800888 105.709084 L30 40.464684" stroke="#52765C"/>
+    <circle cx="30" cy="40.464684" r="14" fill="#52765C"/>
+    <path d="M98.800888 105.709084 L36.402663 137.127252" stroke="#397E9C"/>
+    <circle cx="36.402663" cy="137.127252" r="14" fill="#397E9C"/>
+    <path d="M98.800888 105.709084 L230 139.535316" stroke="#D08C4A"/>
+    <circle cx="230" cy="139.535316" r="14" fill="#D08C4A"/>
   </g>
 </svg>
