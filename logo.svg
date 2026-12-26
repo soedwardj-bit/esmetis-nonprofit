@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 28 224 124" width="896" height="496" role="img" aria-label="ES Metis geographic connection mark">
-  <path d="M30 40.464684 L98.800888 105.709084 L230 139.535316 M98.800888 105.709084 L36.402663 137.127252" fill="none" stroke="#d08c4a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="15 25 230 130" width="920" height="520" role="img" aria-label="ES Metis geographic connection mark">
+  <path d="M30 40.464684 L98.800888 105.709084 L230 139.535316 M98.800888 105.709084 L36.402663 137.127252" fill="none" stroke="#d08c4a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
   <g fill="#d08c4a">
-    <circle cx="30" cy="40.464684" r="10"/>
-    <circle cx="36.402663" cy="137.127252" r="10"/>
-    <circle cx="230" cy="139.535316" r="10"/>
+    <circle cx="30" cy="40.464684" r="13"/>
+    <circle cx="36.402663" cy="137.127252" r="13"/>
+    <circle cx="230" cy="139.535316" r="13"/>
   </g>
 </svg>
