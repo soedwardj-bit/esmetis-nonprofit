@@ -43,7 +43,7 @@ body{padding-bottom:244px}
 <img src="ed.jpg" alt="Ed So" onerror="this.hidden=true" style="width:11rem;height:11rem;flex:none;border-radius:50%;object-fit:cover;filter:grayscale(1) contrast(.9) brightness(.95);border:3px solid #3a5d50">
 <div style="flex:1;min-width:16rem">
 <h2 style="margin:0 0 8px;font-size:28px">About me</h2>
-<p style="margin:0;max-width:60ch;color:#bdd0c7">I’m Ed So, principal consultant at ES Metis. I’ve been supporting nonprofits for many years and currently serve on nonprofit boards and admin teams, so I know the challenges from the inside. I bring a tech career, including 15 years in GIS leadership and product roles, to help your organization run smoothly.</p>
+<p style="margin:0;max-width:60ch;color:#bdd0c7">I’m Ed So, principal consultant at ES Metis. I’ve been supporting nonprofits for several years and serve on nonprofit boards and admin teams, so I know the challenges from the inside. I bring a tech career, including 15 years in GIS leadership and product roles, to help your organization run smoothly.</p>
 </div>
 </section>
 <section id="contact" style="text-align:center;padding:24px 0 48px">
@@ -58,7 +58,7 @@ body{padding-bottom:244px}
 <script>
 const g=document.getElementById('g'),d1=document.getElementById('d1'),d2=document.getElementById('d2'),flame=document.getElementById('flame'),car=document.getElementById('car');
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
-let start,arrived=null;
+let start,arrived=null,lastY=scrollY,facing=1;
 const clamp=v=>Math.min(1,Math.max(0,v));
 function peek(el,out,x0,y0,x1,y1){
 el.setAttribute('transform',`translate(${x0+(x1-x0)*out} ${y0+(y1-y0)*out})`);
@@ -72,6 +72,9 @@ const ease=calm.matches?1:max>200?clamp(scrollY/(max-4)):clamp(t/11);
 if(ease>=1)arrived??=t;else arrived=null;
 const at=innerWidth<700?65:innerWidth/2; // keep the whole camp on phones
 car.style.left=at+'px';
+// face the way you scroll: 1 is right, -1 is left
+if(scrollY!==lastY){facing=scrollY>lastY?1:-1;lastY=scrollY;}
+car.style.transform=`translateX(-50%) scaleX(${facing})`;
 g.setAttribute('transform',`translate(${at-ease*1600} 0)`);
 if(!calm.matches)flame.setAttribute('transform',`scale(${1+.08*Math.sin(t*13)} ${1+.18*Math.sin(t*9)+.1*Math.sin(t*23)})`);
 const since=arrived===null?-1:t-arrived-.5;
