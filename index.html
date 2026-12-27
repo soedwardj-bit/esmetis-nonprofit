@@ -310,7 +310,7 @@ function draw(now) {
   // legs take turns; arms swing opposite from the shoulder
   const lowest = Math.max(drawLeg(el('legFront'), 0, 12), drawLeg(el('legBack'), Math.PI, -12));
   // rest the lower foot on the ground, which gives a slight natural bob
-  el('walker').setAttribute('transform', `translate(${x} ${(-2 - lowest) * size}) scale(${facing * size} ${size})`);
+  el('walker').setAttribute('transform', `translate(${x + 20 * progress ** 8} ${(-2 - lowest) * size}) scale(${facing * size} ${size})`);
   el('armFront').setAttribute('transform', `rotate(${-angle * .8} 0 -22)`);
   el('armBack').setAttribute('transform', `rotate(${angle * .8} 0 -22)`);
 
