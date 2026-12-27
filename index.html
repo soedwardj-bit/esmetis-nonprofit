@@ -1,186 +1,324 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ES Metis for Nonprofits</title>
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#14342b;padding-bottom:220px}a{color:#f4f7f5}
-#road{position:fixed;left:0;right:0;bottom:0;height:200px;overflow:hidden;background:#14342b;border-top:1px solid #3a5d50}
-html{scrollbar-gutter:stable}
-header.top{box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:1rem;position:sticky;top:0;z-index:5;background:#14342b;border-bottom:1px solid #3a5d50;padding:.75rem max(1.5rem,calc((100% - 60rem)/2 + 1.5rem));font:800 1.0625rem/1.6 Overpass,system-ui,sans-serif}
-header.top a{text-underline-offset:.2em}
-.brand{display:flex;align-items:center;gap:.75rem}
-.brand img{width:64px;height:auto}
-#contact{scroll-margin-top:5rem}
-@media (max-width:44rem){.brand img{width:52px}}
-#road{height:224px}
-body{padding-bottom:244px}
-#world{display:block;width:100%;height:100%}
-</style></head><body>
-<div style="background:#14342b;color:#f4f7f5;font-family:Overpass,sans-serif;line-height:1.55;font-size:18px">
-<header class="top">
-<span class="brand"><img src="logo.svg" alt="" width="88" height="60"><span>ES Metis <span style="font-weight:400;color:#bdd0c7">for Nonprofits</span></span></span>
-<span style="display:flex;gap:1.5rem"><a href="#about">About</a><a href="#contact">Contact</a></span>
-</header>
-<main style="max-width:960px;margin:0 auto;padding:0 24px">
-<section style="padding:80px 0 56px">
-<h1 style="margin:0 0 20px;font-size:clamp(34px,6vw,56px);line-height:1.1;max-width:16ch">Technology that doesn’t depend on one person</h1>
-<p style="margin:0 0 28px;max-width:60ch;color:#bdd0c7">Board members change, staff move on and volunteers rotate. When only a few people know how things work, passwords get lost and systems go undocumented. Those gaps also leave nonprofits open to scams, like fake invoices and phishing emails. ES Metis brings structure and safeguards, so you can focus on your mission.</p>
-<a href="#contact" style="display:inline-block;background:#d08c4a;color:#14342b;font-weight:800;text-decoration:none;padding:13px 24px;border-radius:24px">Let’s talk</a>
-</section>
-<section id="help" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;padding-bottom:64px">
-<div style="background:#1d4437;border-radius:20px;padding:26px"><h2 style="margin:0 0 6px;font-size:21px">Technology and systems</h2><span>Workspace, accounts, access, security, scam protection, governance and planning.</span></div>
-<div style="background:#1d4437;border-radius:20px;padding:26px"><h2 style="margin:0 0 6px;font-size:21px">Implementation and transitions</h2><span>Migrations, new systems, account handovers and setup.</span></div>
-<div style="background:#1d4437;border-radius:20px;padding:26px"><h2 style="margin:0 0 6px;font-size:21px">Documentation and training</h2><span>Practical guides, knowledge transfer and continuity planning.</span></div>
-<div style="background:#1d4437;border-radius:20px;padding:26px"><h2 style="margin:0 0 6px;font-size:21px">Web and digital</h2><span>WordPress, hosting, domains, DNS and Cloudflare.</span></div>
-</section>
-<section id="about" style="padding-bottom:48px;display:flex;flex-wrap:wrap;gap:2rem;align-items:center;scroll-margin-top:5rem">
-<img src="ed.jpg" alt="Ed So" onerror="this.hidden=true" style="width:11rem;height:11rem;flex:none;border-radius:50%;object-fit:cover;filter:grayscale(1) contrast(.9) brightness(.95);border:3px solid #3a5d50">
-<div style="flex:1;min-width:16rem">
-<h2 style="margin:0 0 8px;font-size:28px">About me</h2>
-<p style="margin:0;max-width:60ch;color:#bdd0c7">I’m Ed So, principal consultant at ES Metis. I’ve been supporting nonprofits for years and currently serve on nonprofit boards and admin teams, so I know the challenges from the inside. I bring a tech career, including 15 years in GIS leadership and product roles, to help your organization run smoothly.</p>
-</div>
-</section>
-<section id="contact" style="text-align:center;padding:24px 0 48px">
-<h2 style="margin:0 0 8px;font-size:28px">Not sure where to start?</h2>
-<a href="mailto:ed@esmetis.com">ed@esmetis.com</a>
-<p style="margin:32px 0 0;font-weight:800;font-size:24px">We keep you moving, wherever you are.</p>
-</section>
-</main>
-</div>
-<div id="road" aria-hidden="true">
-<svg id="world" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<defs>
-<g id="tree"><rect x="-4" y="-60" width="8" height="60"/><ellipse cy="-75" rx="31" ry="43"/></g>
-<g id="grove"><use xlink:href="#tree" transform="translate(-38) scale(.65)" fill="#36584c"/><use xlink:href="#tree" transform="translate(37) scale(.8)" fill="#416657"/><use xlink:href="#tree" fill="#527565"/></g>
-<g id="pup"><path d="M-13 0V-39H1Q2 -29 11 -21Q21 -12 16 0Z"/></g>
-<g id="head"><path d="M-15 -35Q-27 -35 -27 -43Q-27 -46 -19 -46Q-16 -56 -6 -56Q0 -62 3 -55L4 -44Q5 -34 -5 -34Z"/></g>
-<g id="resident" fill="#91ab9e"><circle cy="-10" r="3.4"/><path d="M-6 0Q-6 -6 0 -6Q6 -6 6 0Z"/></g>
-<g id="parked">
-<path d="M-34 -6V-14Q-34 -18 -29 -19L-23 -20L-16 -29Q-14 -31 -10 -31H6Q10 -31 13 -28L21 -19L31 -17Q35 -16 35 -12V-6Z"/>
-<circle cx="-21" cy="-6" r="6"/><circle cx="22" cy="-6" r="6"/>
-</g>
-</defs>
-<g transform="translate(0 180)" fill="#45695b">
-
-<g id="route">
-<g id="home">
-<use xlink:href="#grove" transform="translate(-545) scale(0.94)"/>
-<use xlink:href="#tree" transform="translate(-659) scale(0.68)"/>
-<use xlink:href="#grove" transform="translate(-770) scale(1.07)"/>
-<use xlink:href="#tree" transform="translate(-894) scale(0.82)"/>
-<use xlink:href="#tree" transform="translate(-985) scale(0.61)"/>
-<use xlink:href="#grove" transform="translate(-1105) scale(0.85)"/>
-<use xlink:href="#tree" transform="translate(-1200) scale(0.73)"/>
-<use xlink:href="#grove" transform="translate(-1308) scale(0.94)"/>
-<use xlink:href="#tree" transform="translate(-1422) scale(0.68)"/>
-<use xlink:href="#grove" transform="translate(-1533) scale(1.07)"/>
-<use xlink:href="#tree" transform="translate(-1657) scale(0.82)"/>
-<use xlink:href="#tree" transform="translate(-1748) scale(0.61)"/>
-<use xlink:href="#grove" transform="translate(-1868) scale(0.85)"/>
-<use xlink:href="#tree" transform="translate(-1963) scale(0.73)"/>
-<use xlink:href="#grove" transform="translate(-2071) scale(0.94)"/>
-<use xlink:href="#tree" transform="translate(-2185) scale(0.68)"/>
-<use xlink:href="#grove" transform="translate(-2296) scale(1.07)"/>
-<use xlink:href="#tree" transform="translate(-2420) scale(0.82)"/>
-<use xlink:href="#tree" transform="translate(-2511) scale(0.61)"/>
-<use xlink:href="#grove" transform="translate(-2631) scale(0.85)"/>
-<use xlink:href="#tree" transform="translate(-2726) scale(0.73)"/>
-<path id="condo" fill="#416156" fill-rule="evenodd" transform="translate(-184)" d="M0 0V-103q0 -7 7 -7h246q7 0 7 7V0ZM22 -94h23v17h-23ZM22 -66h23v17h-23ZM84 -94h23v17h-23ZM84 -66h23v17h-23ZM153 -94h23v17h-23ZM153 -66h23v17h-23ZM215 -94h23v17h-23ZM215 -66h23v17h-23ZM115 0v-32h30V0Z"/>
-<use xlink:href="#tree" transform="translate(-425) scale(.7)"/>
-<use xlink:href="#grove" transform="translate(-326) scale(.97)"/>
-<use xlink:href="#tree" transform="translate(-227) scale(.64)"/>
-<use xlink:href="#resident" x="-150.5" y="-77"/>
-<use xlink:href="#grove" transform="translate(157) scale(.84)"/>
-</g><g id="town">
-<path fill="#36584d" fill-rule="evenodd" transform="translate(-230)" d="M0 0V-61q0 -7 7 -7h72q7 0 7 7V0ZM35 0v-25h16V0Z"/>
-<path fill="#507366" fill-rule="evenodd" transform="translate(-136)" d="M0 0V-94q0 -7 7 -7h60q7 0 7 7V0ZM29 0v-25h16V0Z"/>
-<path fill="#416356" fill-rule="evenodd" transform="translate(-54)" d="M0 0V-74q0 -7 7 -7h94q7 0 7 7V0ZM46 0v-25h16V0Z"/>
-<path fill="#53766a" fill-rule="evenodd" transform="translate(62)" d="M0 0V-110q0 -7 7 -7h51q7 0 7 7V0ZM24 0v-25h16V0Z"/>
-<path fill="#395e51" fill-rule="evenodd" transform="translate(135)" d="M0 0V-65q0 -7 7 -7h77q7 0 7 7V0ZM37 0v-25h16V0Z"/>
-<use xlink:href="#parked" transform="translate(-145) scale(.91)" fill="#819c90"/>
-<use xlink:href="#parked" transform="translate(132) scale(-.94 .88)" fill="#708f81"/>
-<use xlink:href="#tree" transform="translate(280) scale(.74)"/>
-</g><g id="school">
-<g transform="translate(-710 -180)"><rect x="610" y="90" width="200" height="90" rx="8" fill="#284b40"/><rect x="680" y="66" width="60" height="30" rx="6" fill="#284b40"/><path fill="#284b40" d="M674 70L710 44L746 70Z"/><circle cx="710" cy="78" r="9" fill="#14342b"/><rect x="694" y="140" width="32" height="40" rx="4" fill="#14342b"/><rect x="628" y="106" width="20" height="18" rx="4" fill="#14342b"/><rect x="628" y="142" width="20" height="18" rx="4" fill="#14342b"/><rect x="660" y="106" width="20" height="18" rx="4" fill="#14342b"/><rect x="660" y="142" width="20" height="18" rx="4" fill="#14342b"/><rect x="740" y="106" width="20" height="18" rx="4" fill="#14342b"/><rect x="740" y="142" width="20" height="18" rx="4" fill="#14342b"/><rect x="772" y="106" width="20" height="18" rx="4" fill="#14342b"/><rect x="772" y="142" width="20" height="18" rx="4" fill="#14342b"/></g>
-<use xlink:href="#grove" x="221"/>
-</g><g id="park">
-<use xlink:href="#tree" transform="translate(-126) scale(.72)"/>
-<use xlink:href="#grove" x="225"/>
-<use xlink:href="#tree" x="397"/>
-<use xlink:href="#grove" transform="translate(545) scale(0.94)"/>
-<use xlink:href="#tree" transform="translate(659) scale(0.68)"/>
-<use xlink:href="#grove" transform="translate(770) scale(1.07)"/>
-<use xlink:href="#tree" transform="translate(894) scale(0.82)"/>
-<use xlink:href="#tree" transform="translate(985) scale(0.61)"/>
-<use xlink:href="#grove" transform="translate(1105) scale(0.85)"/>
-<use xlink:href="#tree" transform="translate(1200) scale(0.73)"/>
-<use xlink:href="#grove" transform="translate(1308) scale(0.94)"/>
-<use xlink:href="#tree" transform="translate(1422) scale(0.68)"/>
-<use xlink:href="#grove" transform="translate(1533) scale(1.07)"/>
-<use xlink:href="#tree" transform="translate(1657) scale(0.82)"/>
-<use xlink:href="#tree" transform="translate(1748) scale(0.61)"/>
-<use xlink:href="#grove" transform="translate(1868) scale(0.85)"/>
-<use xlink:href="#tree" transform="translate(1963) scale(0.73)"/>
-<use xlink:href="#grove" transform="translate(2071) scale(0.94)"/>
-<use xlink:href="#tree" transform="translate(2185) scale(0.68)"/>
-<use xlink:href="#grove" transform="translate(2296) scale(1.07)"/>
-<use xlink:href="#tree" transform="translate(2420) scale(0.82)"/>
-<use xlink:href="#tree" transform="translate(2511) scale(0.61)"/>
-<use xlink:href="#grove" transform="translate(2631) scale(0.85)"/>
-<use xlink:href="#tree" transform="translate(2726) scale(0.73)"/>
-</g></g>
-<rect width="100%" height="3" fill="#416156"/>
-<g id="dogs">
-<g transform="translate(44 0) scale(.52)" fill="#a2b9ac">
-<path class="tail" d="M9 -4Q33 -4 31 -24Q29 -28 26 -23Q24 -11 10 -11Z"/>
-<use xlink:href="#pup"/><use xlink:href="#head" transform="rotate(12 -6 -40)"/>
-</g>
-<g transform="translate(147 0) scale(-.39 .39)" fill="#819f90">
-<path d="M10 0Q34 0 31 -7Q29 -9 25 -7L10 -6Z"/>
-<use xlink:href="#pup"/>
-<g transform="rotate(42 -6 -38)"><g class="bark"><use xlink:href="#head"/></g></g>
-</g></g>
-<g id="scooter" fill="#d3dfd7">
-<circle cx="-21" cy="20" r="6"/><circle cx="23" cy="20" r="6"/>
-<path d="M-22 18H12L18 10L15 -23H11V-27H24V-23H19L25 21H21L19 16L15 22H-22Z"/>
-<circle cx="-4" cy="-40" r="6.5"/>
-<rect x="-9" y="-33" width="10" height="27" rx="5"/>
-<path d="M-4 -32L17 -27Q20 -26 17 -22L-4 -26Z"/>
-<path d="M-7.5 -10H-.5V14H3Q6 14 6 18H-7.5Z"/>
-</g></g></svg></div>
-<script>
-const el=id=>document.getElementById(id), calm=matchMedia('(prefers-reduced-motion: reduce)');
-let width,step,progress,previous,start,dir=1;
-function layout(){
- width=el('road').clientWidth;
- step=465;
- ['home','town','school','park'].forEach((id,i)=>el(id).setAttribute('transform','translate('+i*step+' 0)'));
+/* ---------- Colors: change them here and they update everywhere ---------- */
+:root {
+  --bg: #14342b;  --card: #1d4437;  --line: #3a5d50;
+  --text: #f4f7f5;  --soft: #bdd0c7;  --accent: #d08c4a;
 }
-layout();
-addEventListener('resize',layout);
-function draw(now){
- const max=document.documentElement.scrollHeight-innerHeight;
- start??=now;
- const target=calm.matches?1:max<=2?Math.min(1,(now-start)/16000):Math.min(1,Math.max(0,scrollY/(max-2)));
- progress??=target;
- const dt=Math.min(64,now-(previous??now));previous=now;
- if(target!==progress)dir=target>progress?1:-1;
- progress=calm.matches||Math.abs(target-progress)<.0001?target:progress+(target-progress)*(1-Math.exp(-dt/90));
- const distance=progress*3*step,x=width/2-Math.max(0,202-width/2)*progress;
- el('route').setAttribute('transform','translate('+(x-distance)+' 0)');
- el('dogs').setAttribute('transform','translate('+(x-distance+3*step)+' 0)');
- el('scooter').setAttribute('transform',`translate(${x} 0) scale(${dir*.75} .75) translate(0 -26)`);
 
- requestAnimationFrame(draw);
+/* ---------- Page basics ---------- */
+html { scrollbar-gutter: stable; }          /* stops a sideways shift */
+body {
+  margin: 0;
+  padding-bottom: 244px;                    /* room for the fixed scene */
+  background: var(--bg);
+  color: var(--text);
+  font: 18px/1.55 Overpass, sans-serif;
+}
+a { color: var(--text); }
+main { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+h2 { margin: 0 0 8px; font-size: 28px; }
+p  { max-width: 60ch; }
+.soft { color: var(--soft); }
+
+/* ---------- Floating header ---------- */
+header {
+  box-sizing: border-box;
+  position: sticky; top: 0; z-index: 5;     /* stays on top while scrolling */
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: .75rem max(1.5rem, calc((100% - 60rem) / 2 + 1.5rem));
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  font-weight: 800; font-size: 1.0625rem;
+}
+nav { display: flex; gap: 1.5rem; }
+.brand { display: flex; align-items: center; gap: .75rem; }
+.brand img { width: 64px; height: auto; }
+.brand small { font: 400 1em Overpass, sans-serif; color: var(--soft); }
+
+/* ---------- Sections ---------- */
+.hero { padding: 80px 0 56px; }
+h1 { max-width: 16ch; margin: 0 0 20px; font-size: clamp(34px, 6vw, 56px); line-height: 1.1; }
+.button {
+  display: inline-block; padding: 13px 24px; border-radius: 24px;
+  background: var(--accent); color: var(--bg);
+  font-weight: 800; text-decoration: none;
+}
+.cards {
+  display: grid; gap: 20px; padding-bottom: 64px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));  /* wraps by itself */
+}
+.cards div { padding: 26px; border-radius: 20px; background: var(--card); }
+.cards h2 { margin-bottom: 6px; font-size: 21px; }
+#about, #contact { scroll-margin-top: 5rem; }  /* header won't cover titles */
+#about { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; padding-bottom: 48px; }
+#about img {
+  width: 11rem; height: 11rem; flex: none;
+  border: 3px solid var(--line); border-radius: 50%;
+  object-fit: cover; filter: grayscale(1) contrast(.9) brightness(.95);
+}
+#about div { flex: 1; min-width: 16rem; }
+#contact { padding: 24px 0 48px; text-align: center; }
+#contact p { max-width: none; margin: 32px 0 0; font-weight: 800; font-size: 24px; }
+
+/* ---------- The scene pinned to the bottom ---------- */
+#road {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  height: 224px; overflow: hidden;
+  background: var(--bg); border-top: 1px solid var(--line);
+}
+#world { display: block; width: 100%; height: 100%; }
+
+@media (max-width: 44rem) { .brand img { width: 52px; } }
+
+/* ---------- Dog animations (skipped if the visitor prefers less motion) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .bark { transform-origin: -6px -38px; animation: bark 2.7s infinite; }
+  .tail { transform-origin: 10px -6px; animation: wag .32s ease-in-out infinite alternate; }
+  @keyframes bark {
+    0%, 10%, 20%, 100% { transform: rotate(0); }
+    5%, 15% { transform: rotate(13deg) translateY(-3px); }
+  }
+  @keyframes wag { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <span class="brand">
+    <img src="logo.svg" alt="" width="88" height="60">
+    <span>ES Metis <small>for Nonprofits</small></span>
+  </span>
+  <nav><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Technology that doesn’t depend on one person</h1>
+    <p class="soft">Board members change, staff move on and volunteers rotate. When only a few people know how things work, passwords get lost and systems go undocumented. Those gaps also leave nonprofits open to scams, like fake invoices and phishing emails. ES Metis brings structure and safeguards, so you can focus on your mission.</p>
+    <a class="button" href="#contact">Let’s talk</a>
+  </section>
+
+  <section class="cards">
+    <div><h2>Technology and systems</h2>Workspace, accounts, access, security, scam protection, governance and planning.</div>
+    <div><h2>Implementation and transitions</h2>Migrations, new systems, account handovers and setup.</div>
+    <div><h2>Documentation and training</h2>Practical guides, knowledge transfer and continuity planning.</div>
+    <div><h2>Web and digital</h2>WordPress, hosting, domains, DNS and Cloudflare.</div>
+  </section>
+
+  <section id="about">
+    <img src="ed.jpg" alt="Ed So" onerror="this.hidden=true">
+    <div>
+      <h2>About me</h2>
+      <p class="soft">I’m Ed So, principal consultant at ES Metis. I’ve been supporting nonprofits for years and currently serve on nonprofit boards and admin teams, so I know the challenges from the inside. I bring a tech career, including 15 years in GIS leadership and product roles, to help your organization run smoothly.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Not sure where to start?</h2>
+    <a href="mailto:ed@esmetis.com">ed@esmetis.com</a>
+    <p>We keep you moving, wherever you are.</p>
+  </section>
+</main>
+
+<!-- ================= THE SCENE ================= -->
+<div id="road" aria-hidden="true">
+<svg id="world">
+  <!-- defs: shapes drawn once here, then reused with <use> -->
+  <defs>
+    <g id="tree"><rect x="-4" y="-60" width="8" height="60"/><ellipse cy="-75" rx="31" ry="43"/></g>
+    <g id="grove"><!-- three trees in a cluster -->
+      <use href="#tree" transform="translate(-38) scale(.65)" fill="#36584c"/>
+      <use href="#tree" transform="translate(37) scale(.8)" fill="#416657"/>
+      <use href="#tree" fill="#527565"/>
+    </g>
+    <g id="pup"><path d="M-13 0V-39H1Q2 -29 11 -21Q21 -12 16 0Z"/></g>
+    <g id="head"><path d="M-15 -35Q-27 -35 -27 -43Q-27 -46 -19 -46Q-16 -56 -6 -56Q0 -62 3 -55L4 -44Q5 -34 -5 -34Z"/></g>
+    <g id="parked">
+      <path d="M-34 -6V-14Q-34 -18 -29 -19L-23 -20L-16 -29Q-14 -31 -10 -31H6Q10 -31 13 -28L21 -19L31 -17Q35 -16 35 -12V-6Z"/>
+      <circle cx="-21" cy="-6" r="6"/><circle cx="22" cy="-6" r="6"/>
+    </g>
+  </defs>
+
+  <!-- translate(0 180) makes y=0 the ground: negative y goes up -->
+  <g transform="translate(0 180)" fill="#45695b">
+
+    <!-- route: everything that slides past. Each scene is 465 apart -->
+    <g id="route">
+      <g id="home">
+        <!-- condo: one path. fill-rule="evenodd" turns inner shapes into windows -->
+        <path fill="#416156" fill-rule="evenodd" transform="translate(-184)" d="M0 0V-103q0-7 7-7h246q7 0 7 7V0ZM22-94h23v17H22ZM22-66h23v17H22ZM84-94h23v17H84ZM84-66h23v17H84ZM153-94h23v17h-23ZM153-66h23v17h-23ZM215-94h23v17h-23ZM215-66h23v17h-23ZM115 0v-32h30V0Z"/>
+        <use href="#tree" transform="translate(-425) scale(.7)"/>
+        <use href="#grove" transform="translate(-326) scale(.97)"/>
+        <use href="#tree" transform="translate(-227) scale(.64)"/>
+        <use href="#grove" transform="translate(157) scale(.84)"/>
+      </g>
+
+      <g id="town" transform="translate(465)">
+        <path fill="#36584d" fill-rule="evenodd" transform="translate(-230)" d="M0 0V-61q0-7 7-7h72q7 0 7 7V0ZM35 0v-25h16V0Z"/>
+        <path fill="#507366" fill-rule="evenodd" transform="translate(-136)" d="M0 0V-94q0-7 7-7h60q7 0 7 7V0ZM29 0v-25h16V0Z"/>
+        <path fill="#416356" fill-rule="evenodd" transform="translate(-54)" d="M0 0V-74q0-7 7-7h94q7 0 7 7V0ZM46 0v-25h16V0Z"/>
+        <path fill="#53766a" fill-rule="evenodd" transform="translate(62)" d="M0 0V-110q0-7 7-7h51q7 0 7 7V0ZM24 0v-25h16V0Z"/>
+        <path fill="#395e51" fill-rule="evenodd" transform="translate(135)" d="M0 0V-65q0-7 7-7h77q7 0 7 7V0ZM37 0v-25h16V0Z"/>
+        <use href="#parked" transform="translate(-145) scale(.91)" fill="#819c90"/>
+        <use href="#parked" transform="translate(132) scale(-.94 .88)" fill="#708f81"/>
+        <use href="#tree" transform="translate(280) scale(.74)"/>
+      </g>
+
+      <g id="school" transform="translate(930)">
+        <!-- building with door and windows -->
+        <path fill-rule="evenodd" d="M-100 0V-83q0-7 7-7H93q7 0 7 7V0ZM-16 0v-40h32V0ZM-82-74h20v18h-20ZM-82-38h20v18h-20ZM-50-74h20v18h-20ZM-50-38h20v18h-20ZM30-74h20v18H30ZM30-38h20v18H30ZM62-74h20v18H62ZM62-38h20v18H62Z"/>
+        <!-- tower, roof and round clock -->
+        <path fill-rule="evenodd" d="M-30-90v-20h-6L0-136l36 26h-6v20ZM-9-102a9 9 0 1 0 18 0a9 9 0 1 0-18 0Z"/>
+        <use href="#grove" x="221"/>
+      </g>
+
+      <g id="park" transform="translate(1395)">
+        <use href="#tree" transform="translate(-126) scale(.72)"/>
+        <use href="#grove" x="188"/>
+        <use href="#tree" x="397"/>
+      </g>
+    </g>
+
+    <!-- ground line -->
+    <rect width="100%" height="3" fill="#416156"/>
+
+    <!-- dogs -->
+    <g id="dogs">
+      <g transform="translate(44)"><g class="sizer"><g transform="scale(.36)" fill="#a2b9ac">
+        <path class="tail" d="M9 -4Q33 -4 31 -24Q29 -28 26 -23Q24 -11 10 -11Z"/>
+        <use href="#pup"/>
+        <use href="#head" transform="rotate(12 -6 -40)"/>
+      </g></g></g>
+      <g transform="translate(120)"><g class="sizer"><g transform="scale(-.27 .27)" fill="#819f90">
+        <path d="M10 0Q34 0 31 -7Q29 -9 25 -7L10 -6Z"/>
+        <use href="#pup"/>
+        <g transform="rotate(42 -6 -38)"><g class="bark"><use href="#head"/></g></g>
+      </g></g></g>
+    </g>
+
+    <!-- walker: a stick figure. Feet are at y=0, hip at y=-13, shoulder at y=-22 -->
+    <g id="walker" stroke="#d3dfd7" stroke-width="4.2" stroke-linecap="round">
+      <!-- legs: hip, knee and foot points are set by the script -->
+      <polyline id="legBack"  fill="none" stroke-linejoin="round" opacity=".6"/>
+      <polyline id="legFront" fill="none" stroke-linejoin="round"/>
+      <line x1="0" y1="-24" x2="0" y2="-13"/>                              <!-- body -->
+      <line id="armBack"  x1="0" y1="-22" x2="-4.5" y2="-15"/>
+      <line id="armFront" x1="0" y1="-22" x2="4.5" y2="-15"/>
+      <circle cx="0" cy="-29.5" r="4.6" fill="#d3dfd7" stroke="none"/>    <!-- head -->
+    </g>
+  </g>
+</svg>
+</div>
+
+<script>
+/* ---------- Settings you can play with ---------- */
+const STEP = 465;            // distance between scenes (match the SVG)
+const STRIDE = 28;           // how far each thigh swings, in degrees
+const KNEE = 50;             // how much the knee bends as a leg comes forward
+const PHONE_SCALE = .8;      // walker and dogs shrink on narrow screens
+const MAX_PACE = 0.0065;     // leg speed limit: about two steps per second
+
+const el = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---------- Extra trees for wide screens ----------
+   A 7-item pattern [shape, position, size], repeated 3 times
+   to the left of home and mirrored to the right of the park. */
+const pattern = [
+  ['grove', 545, .94], ['tree', 659, .68], ['grove', 770, 1.07], ['tree', 894, .82],
+  ['tree', 985, .61], ['grove', 1105, .85], ['tree', 1200, .73]
+];
+for (let repeat = 0; repeat < 3; repeat++) {
+  for (const [shape, x, size] of pattern) {
+    for (const [scene, side] of [['home', -1], ['park', 1]]) {
+      const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      use.setAttribute('href', '#' + shape);
+      use.setAttribute('transform', `translate(${side * (x + repeat * 763)}) scale(${size})`);
+      el(scene).append(use);
+    }
+  }
+}
+
+/* ---------- Animation state ---------- */
+let progress;                // 0 = home, 1 = park
+let lastTime, startTime;
+let facing = 1;              // 1 = right, -1 = left
+let phase = 0;               // where the legs are in their swing
+let swing = 0;               // 0 = standing, 1 = full stride
+
+/* Where should we be? Follows the scroll bar,
+   or plays by itself if the page can't scroll. */
+function getTarget(now) {
+  if (calm.matches) return 1;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const value = max <= 2 ? (now - startTime) / 16000 : scrollY / (max - 2);
+  return Math.min(1, Math.max(0, value));
+}
+
+/* One leg: hip -> knee -> foot. "offset" puts the two legs half a cycle
+   apart, so one steps forward while the other pushes back.
+   Returns how low the foot is, so the body can rest on the ground. */
+function drawLeg(leg, offset, standing) {
+  const rad = Math.PI / 180;
+  const cycle = phase + offset;
+  const thigh = (swing * STRIDE * Math.sin(cycle) + (1 - swing) * standing) * rad;
+  const shin = thigh - swing * KNEE * Math.max(0, Math.cos(cycle)) * rad;   // bend
+  const knee = [6 * Math.sin(thigh), -13 + 6 * Math.cos(thigh)];
+  const foot = [knee[0] + 6 * Math.sin(shin), knee[1] + 6 * Math.cos(shin)];
+  leg.setAttribute('points', `0,-13 ${knee} ${foot}`);
+  return foot[1];
+}
+
+/* Runs once per screen refresh */
+function draw(now) {
+  startTime ??= now;
+  const target = getTarget(now);
+  progress ??= target;
+  const dt = Math.min(64, now - (lastTime ?? now));    // ms since last frame
+  lastTime = now;
+
+  // ease toward the target instead of jumping
+  const before = progress;
+  progress += (target - progress) * (1 - Math.exp(-dt / 90));
+  if (calm.matches || Math.abs(target - progress) < .0001) progress = target;
+
+  const moved = (progress - before) * 3 * STEP;        // pixels this frame
+  const moving = !calm.matches && Math.abs(moved) > .15;
+  if (moving) facing = Math.sign(moved);
+
+  // Legs follow distance, but never faster than MAX_PACE (the "glide")
+  if (moving) phase += Math.min(Math.abs(moved) * .16, dt * MAX_PACE);
+  swing += ((moving ? 1 : 0) - swing) * (1 - Math.exp(-dt / 200));   // settle gently
+  const angle = STRIDE * swing * Math.sin(phase);
+
+  // positions: the walker shifts left on narrow screens so the park fits
+  const width = el('road').clientWidth;
+  const x = width / 2 - Math.max(0, 202 - width / 2) * progress;
+  const distance = progress * 3 * STEP;
+  const size = width < 700 ? PHONE_SCALE : 1;
+  el('route').setAttribute('transform', `translate(${x - distance})`);
+  el('dogs').setAttribute('transform', `translate(${x - distance + 3 * STEP})`);
+  // legs take turns; arms swing opposite from the shoulder
+  const lowest = Math.max(drawLeg(el('legFront'), 0, 12), drawLeg(el('legBack'), Math.PI, -12));
+  // rest the lower foot on the ground, which gives a slight natural bob
+  el('walker').setAttribute('transform', `translate(${x} ${(-2 - lowest) * size}) scale(${facing * size} ${size})`);
+  el('armFront').setAttribute('transform', `rotate(${-angle * .8} 0 -22)`);
+  el('armBack').setAttribute('transform', `rotate(${angle * .8} 0 -22)`);
+
+  for (const dog of document.querySelectorAll('.sizer')) dog.setAttribute('transform', `scale(${size})`);
+
+  requestAnimationFrame(draw);
 }
 requestAnimationFrame(draw);
 </script>
-<style>
-@media(prefers-reduced-motion:no-preference){
-.bark{transform-origin:-6px -38px;animation:bark 2.7s infinite}
-@keyframes bark{0%,10%,20%,100%{transform:rotate(0)}5%,15%{transform:rotate(13deg) translateY(-3px)}}
-.tail{transform-origin:10px -6px;animation:wag .32s ease-in-out infinite alternate}
-@keyframes wag{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
-}
-</style></body></html>
+</body>
+</html>
