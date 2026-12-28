@@ -11,19 +11,20 @@
 :root {
   --bg: #14342b;  --card: #1d4437;  --line: #3a5d50;
   --text: #f4f7f5;  --soft: #bdd0c7;  --accent: #d08c4a;
+  --header: 89px;                           /* header height, used by the cards */
 }
 
 /* ---------- Page basics ---------- */
 html { scrollbar-gutter: stable; }          /* stops a sideways shift */
 body {
   margin: 0;
-  padding-bottom: 244px;                    /* room for the fixed scene */
   background: var(--bg);
   color: var(--text);
   font: 18px/1.55 Overpass, sans-serif;
 }
 a { color: var(--text); }
-main { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+/* text sections stay in a centred column; the cards use the full width */
+.hero, #about, #contact { width: min(960px, 100% - 48px); margin-inline: auto; }
 h2 { margin: 0 0 8px; font-size: 28px; }
 p  { max-width: 60ch; }
 .soft { color: var(--soft); }
@@ -31,6 +32,7 @@ p  { max-width: 60ch; }
 /* ---------- Floating header ---------- */
 header {
   box-sizing: border-box;
+  height: var(--header);
   position: sticky; top: 0; z-index: 5;     /* stays on top while scrolling */
   display: flex; justify-content: space-between; align-items: center; gap: 1rem;
   padding: .5rem max(1.5rem, calc((100% - 60rem) / 2 + 1.5rem));
@@ -50,14 +52,47 @@ h1 { max-width: 16ch; margin: 0 0 20px; font-size: clamp(34px, 6vw, 56px); line-
   background: var(--accent); color: var(--bg);
   font-weight: 800; text-decoration: none;
 }
-.cards {
-  display: grid; gap: 20px; padding-bottom: 64px;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));  /* wraps by itself */
+
+/* ---------- Service cards, with neighbours peeking ----------
+   All four cards share one spot. The script gives each a position:
+   0 = middle, -1 = left, 1 = right, 2 or -2 = out of sight. */
+.services { position: relative; margin-bottom: 48px; --w: min(600px, 100% - 72px); }
+.slides {
+  display: grid; gap: 16px; overflow: hidden;
+  padding: 16px 0; touch-action: pan-y;     /* sideways swipes are ours */
 }
-.cards div { padding: 26px; border-radius: 20px; background: var(--card); }
-.cards h2 { margin-bottom: 6px; font-size: 21px; }
-#about, #contact { scroll-margin-top: 6rem; }  /* header won't cover titles */
-#about { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; padding-bottom: 48px; }
+.card {
+  box-sizing: border-box; width: var(--w); justify-self: center;
+  min-height: 360px; padding: 40px 48px; text-align: center;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  background: var(--card); border: 1px solid var(--line); border-radius: 24px;
+}
+.ready .card {
+  grid-area: 1 / 1;                         /* stack them */
+  transform: translateX(calc(var(--pos) * (100% + 8px))) scale(.9);
+  opacity: .4; cursor: pointer;
+  transition: transform .45s ease, opacity .45s ease;
+}
+.ready .card.middle { transform: none; opacity: 1; cursor: auto; }
+.ready .card.away { opacity: 0; pointer-events: none; }
+.card h2 { max-width: 16ch; margin: 0 0 20px; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; }
+.card p  { max-width: 32ch; margin: 0; font-size: 20px; color: var(--soft); }
+.card small { margin-top: 28px; font-size: 15px; color: var(--soft); }
+.arrow {
+  position: absolute; top: calc(50% - 28px); z-index: 1;
+  display: grid; place-items: center; width: 56px; height: 56px; padding: 0;
+  border: 0; border-radius: 50%; background: var(--accent); color: var(--bg); cursor: pointer;
+}
+/* centred on the two side edges of the middle card */
+.arrow.back { left: calc((100% - var(--w)) / 2 - 28px); }
+.arrow.next { right: calc((100% - var(--w)) / 2 - 28px); }
+.arrow:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .ready .card { transition: none; } }
+
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+#about, #contact { scroll-margin-top: var(--header); }  /* header won't cover titles */
+#about { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; padding: 32px 0 48px; }
 #about img {
   width: 11rem; height: 11rem; flex: none;
   border: 3px solid var(--line); border-radius: 50%;
@@ -67,25 +102,21 @@ h1 { max-width: 16ch; margin: 0 0 20px; font-size: clamp(34px, 6vw, 56px); line-
 #contact { padding: 24px 0 48px; text-align: center; }
 #contact p { max-width: none; margin: 32px 0 0; font-weight: 800; font-size: 24px; }
 
-/* ---------- The scene pinned to the bottom ---------- */
-#road {
-  position: fixed; left: 0; right: 0; bottom: 0;
-  height: 224px; overflow: hidden;
-  background: var(--bg); border-top: 1px solid var(--line);
-}
-#world { display: block; width: 100%; height: 100%; }
+/* ---------- Footer ---------- */
+footer { border-top: 1px solid var(--line); }
+footer p { width: min(960px, 100% - 48px); margin: 0 auto; padding: 32px 0 48px; }
 
-@media (max-width: 44rem) { .brand img { height: 52px; } }
-
-/* ---------- Dog animations (skipped if the visitor prefers less motion) ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  .bark { transform-origin: -6px -38px; animation: bark 2.7s infinite; }
-  .tail { transform-origin: 10px -6px; animation: wag .32s ease-in-out infinite alternate; }
-  @keyframes bark {
-    0%, 10%, 20%, 100% { transform: rotate(0); }
-    5%, 15% { transform: rotate(13deg) translateY(-3px); }
-  }
-  @keyframes wag { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
+@media (max-width: 44rem) {
+  :root { --header: 69px; }
+  .brand img { height: 52px; }
+  /* phones: arrows go underneath, slivers of the neighbours show */
+  .services { padding-bottom: 72px; --w: calc(100% - 72px); }
+  .card { min-height: 340px; padding: 32px 20px; }
+  .arrow { top: auto; bottom: 0; }
+  .arrow.back { left: 24px; }
+  .arrow.next { right: 24px; }
+  .ready .card:not(.middle) { opacity: .8; transform: translateX(calc(var(--pos) * (100% + 4px))) scale(.95); }
+  .ready .card.away:not(.middle) { opacity: 0; }
 }
 </style>
 </head>
@@ -105,11 +136,31 @@ h1 { max-width: 16ch; margin: 0 0 20px; font-size: clamp(34px, 6vw, 56px); line-
     <a class="button" href="#contact">Let’s talk</a>
   </section>
 
-  <section class="cards">
-    <div><h2>Technology and systems</h2>Workspace, accounts, access, security, scam protection, governance and planning.</div>
-    <div><h2>Implementation and transitions</h2>Migrations, new systems, account handovers and setup.</div>
-    <div><h2>Documentation and training</h2>Practical guides, knowledge transfer and continuity planning.</div>
-    <div><h2>Web and digital</h2>WordPress, hosting, domains, DNS and Cloudflare.</div>
+  <section class="services" aria-label="Services">
+    <div class="slides">
+      <div class="card">
+        <h2>Technology and systems</h2>
+        <p>Workspace, accounts, access, security, scam protection, governance and planning.</p>
+        <small>1 of 4</small>
+      </div>
+      <div class="card">
+        <h2>Implementation and transitions</h2>
+        <p>Migrations, new systems, account handovers and setup.</p>
+        <small>2 of 4</small>
+      </div>
+      <div class="card">
+        <h2>Documentation and training</h2>
+        <p>Practical guides, knowledge transfer and continuity planning.</p>
+        <small>3 of 4</small>
+      </div>
+      <div class="card">
+        <h2>Web and digital</h2>
+        <p>WordPress, hosting, domains, DNS and Cloudflare.</p>
+        <small>4 of 4</small>
+      </div>
+    </div>
+    <button class="arrow back" type="button" aria-label="Previous service"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button>
+    <button class="arrow next" type="button" aria-label="Next service"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
   </section>
 
   <section id="about">
@@ -127,196 +178,59 @@ h1 { max-width: 16ch; margin: 0 0 20px; font-size: clamp(34px, 6vw, 56px); line-
   </section>
 </main>
 
-<!-- ================= THE SCENE ================= -->
-<div id="road" aria-hidden="true">
-<svg id="world">
-  <!-- defs: shapes drawn once here, then reused with <use> -->
-  <defs>
-    <g id="tree"><rect x="-4" y="-60" width="8" height="60"/><ellipse cy="-75" rx="31" ry="43"/></g>
-    <g id="grove"><!-- three trees in a cluster -->
-      <use href="#tree" transform="translate(-38) scale(.65)" fill="#36584c"/>
-      <use href="#tree" transform="translate(37) scale(.8)" fill="#416657"/>
-      <use href="#tree" fill="#527565"/>
-    </g>
-    <g id="pup"><path d="M-13 0V-39H1Q2 -29 11 -21Q21 -12 16 0Z"/></g>
-    <g id="head"><path d="M-15 -35Q-27 -35 -27 -43Q-27 -46 -19 -46Q-16 -56 -6 -56Q0 -62 3 -55L4 -44Q5 -34 -5 -34Z"/></g>
-    <g id="parked">
-      <path d="M-34 -6V-14Q-34 -18 -29 -19L-23 -20L-16 -29Q-14 -31 -10 -31H6Q10 -31 13 -28L21 -19L31 -17Q35 -16 35 -12V-6Z"/>
-      <circle cx="-21" cy="-6" r="6"/><circle cx="22" cy="-6" r="6"/>
-    </g>
-  </defs>
-
-  <!-- translate(0 180) makes y=0 the ground: negative y goes up -->
-  <g transform="translate(0 180)" fill="#45695b">
-
-    <!-- route: everything that slides past. Each scene is 465 apart -->
-    <g id="route">
-      <g id="home">
-        <!-- condo: one path. fill-rule="evenodd" turns inner shapes into windows -->
-        <path fill="#416156" fill-rule="evenodd" transform="translate(-184)" d="M0 0V-103q0-7 7-7h246q7 0 7 7V0ZM22-94h23v17H22ZM22-66h23v17H22ZM84-94h23v17H84ZM84-66h23v17H84ZM153-94h23v17h-23ZM153-66h23v17h-23ZM215-94h23v17h-23ZM215-66h23v17h-23ZM115 0v-32h30V0Z"/>
-        <use href="#tree" transform="translate(-425) scale(.7)"/>
-        <use href="#grove" transform="translate(-326) scale(.97)"/>
-        <use href="#tree" transform="translate(-227) scale(.64)"/>
-        <use href="#grove" transform="translate(157) scale(.84)"/>
-      </g>
-
-      <g id="town" transform="translate(465)">
-        <path fill="#36584d" fill-rule="evenodd" transform="translate(-230)" d="M0 0V-61q0-7 7-7h72q7 0 7 7V0ZM35 0v-25h16V0Z"/>
-        <path fill="#507366" fill-rule="evenodd" transform="translate(-136)" d="M0 0V-94q0-7 7-7h60q7 0 7 7V0ZM29 0v-25h16V0Z"/>
-        <path fill="#416356" fill-rule="evenodd" transform="translate(-54)" d="M0 0V-74q0-7 7-7h94q7 0 7 7V0ZM46 0v-25h16V0Z"/>
-        <path fill="#53766a" fill-rule="evenodd" transform="translate(62)" d="M0 0V-110q0-7 7-7h51q7 0 7 7V0ZM24 0v-25h16V0Z"/>
-        <path fill="#395e51" fill-rule="evenodd" transform="translate(135)" d="M0 0V-65q0-7 7-7h77q7 0 7 7V0ZM37 0v-25h16V0Z"/>
-        <use href="#parked" transform="translate(-145) scale(.91)" fill="#819c90"/>
-        <use href="#parked" transform="translate(132) scale(-.94 .88)" fill="#708f81"/>
-        <use href="#tree" transform="translate(280) scale(.74)"/>
-      </g>
-
-      <g id="school" transform="translate(930)">
-        <!-- building with door and windows -->
-        <path fill-rule="evenodd" d="M-100 0V-83q0-7 7-7H93q7 0 7 7V0ZM-16 0v-40h32V0ZM-82-74h20v18h-20ZM-82-38h20v18h-20ZM-50-74h20v18h-20ZM-50-38h20v18h-20ZM30-74h20v18H30ZM30-38h20v18H30ZM62-74h20v18H62ZM62-38h20v18H62Z"/>
-        <!-- tower, roof and round clock -->
-        <path fill-rule="evenodd" d="M-30-90v-20h-6L0-136l36 26h-6v20ZM-9-102a9 9 0 1 0 18 0a9 9 0 1 0-18 0Z"/>
-        <use href="#grove" x="221"/>
-      </g>
-
-      <g id="park" transform="translate(1395)">
-        <use href="#tree" transform="translate(-126) scale(.72)"/>
-        <use href="#grove" x="188"/>
-        <use href="#tree" x="397"/>
-      </g>
-    </g>
-
-    <!-- ground line -->
-    <rect width="100%" height="3" fill="#416156"/>
-
-    <!-- dogs -->
-    <g id="dogs">
-      <g transform="translate(44)"><g class="sizer"><g transform="scale(.36)" fill="#a2b9ac">
-        <path class="tail" d="M9 -4Q33 -4 31 -24Q29 -28 26 -23Q24 -11 10 -11Z"/>
-        <use href="#pup"/>
-        <use href="#head" transform="rotate(12 -6 -40)"/>
-      </g></g></g>
-      <g transform="translate(120)"><g class="sizer"><g transform="scale(-.27 .27)" fill="#819f90">
-        <path d="M10 0Q34 0 31 -7Q29 -9 25 -7L10 -6Z"/>
-        <use href="#pup"/>
-        <g transform="rotate(42 -6 -38)"><g class="bark"><use href="#head"/></g></g>
-      </g></g></g>
-    </g>
-
-    <!-- walker: a stick figure. Feet are at y=0, hip at y=-13, shoulder at y=-22 -->
-    <g id="walker" stroke="#d3dfd7" stroke-width="4.2" stroke-linecap="round">
-      <!-- legs: hip, knee and foot points are set by the script -->
-      <polyline id="legBack"  fill="none" stroke-linejoin="round" opacity=".6"/>
-      <polyline id="legFront" fill="none" stroke-linejoin="round"/>
-      <line x1="0" y1="-24" x2="0" y2="-13"/>                              <!-- body -->
-      <line id="armBack"  x1="0" y1="-22" x2="-4.5" y2="-15"/>
-      <line id="armFront" x1="0" y1="-22" x2="4.5" y2="-15"/>
-      <circle cx="0" cy="-29.5" r="4.6" fill="#d3dfd7" stroke="none"/>    <!-- head -->
-    </g>
-  </g>
-</svg>
-</div>
+<footer>
+  <p>© ES Metis LLC</p>
+</footer>
 
 <script>
-/* ---------- Settings you can play with ---------- */
-const STEP = 465;            // distance between scenes (match the SVG)
-const STRIDE = 28;           // how far each thigh swings, in degrees
-const KNEE = 50;             // how much the knee bends as a leg comes forward
-const PHONE_SCALE = .8;      // walker and dogs shrink on narrow screens
-const MAX_PACE = 0.0065;     // leg speed limit: about two steps per second
+const services = document.querySelector('.services');
+const cards = [...services.querySelectorAll('.card')];
+const positions = [0, 1, 2, -1];          // card 4 starts on the left
 
-const el = id => document.getElementById(id);
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
+function paint() {
+  cards.forEach((card, i) => {
+    const p = positions[i];
+    card.style.setProperty('--pos', p);
+    card.classList.toggle('middle', p === 0);
+    card.classList.toggle('away', Math.abs(p) === 2);
+    card.setAttribute('aria-hidden', p !== 0);   // screen readers hear one card
+  });
+}
 
-/* ---------- Extra trees for wide screens ----------
-   A 7-item pattern [shape, position, size], repeated 3 times
-   to the left of home and mirrored to the right of the park. */
-const pattern = [
-  ['grove', 545, .94], ['tree', 659, .68], ['grove', 770, 1.07], ['tree', 894, .82],
-  ['tree', 985, .61], ['grove', 1105, .85], ['tree', 1200, .73]
-];
-for (let repeat = 0; repeat < 3; repeat++) {
-  for (const [shape, x, size] of pattern) {
-    for (const [scene, side] of [['home', -1], ['park', 1]]) {
-      const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-      use.setAttribute('href', '#' + shape);
-      use.setAttribute('transform', `translate(${side * (x + repeat * 763)}) scale(${size})`);
-      el(scene).append(use);
+// step is 1 for the next card, -1 for the previous one
+function move(step) {
+  cards.forEach((card, i) => {
+    // the hidden card may be on the wrong side: jump it across without animating
+    if (positions[i] === -2 * step) {
+      card.style.transition = 'none';
+      positions[i] = 2 * step;
+      card.style.setProperty('--pos', positions[i]);
+      card.offsetWidth;                     // makes the browser apply the jump
+      card.style.transition = '';
     }
-  }
+    positions[i] -= step;
+  });
+  paint();
 }
 
-/* ---------- Animation state ---------- */
-let progress;                // 0 = home, 1 = park
-let lastTime, startTime;
-let facing = 1;              // 1 = right, -1 = left
-let phase = 0;               // where the legs are in their swing
-let swing = 0;               // 0 = standing, 1 = full stride
+services.querySelector('.next').addEventListener('click', () => move(1));
+services.querySelector('.back').addEventListener('click', () => move(-1));
 
-/* Where should we be? Follows the scroll bar,
-   or plays by itself if the page can't scroll. */
-function getTarget(now) {
-  if (calm.matches) return 1;
-  const max = document.documentElement.scrollHeight - innerHeight;
-  const value = max <= 2 ? (now - startTime) / 16000 : scrollY / (max - 2);
-  return Math.min(1, Math.max(0, value));
-}
+// clicking a side card brings it to the middle
+cards.forEach((card, i) => card.addEventListener('click', () => {
+  if (Math.abs(positions[i]) === 1) move(positions[i]);
+}));
 
-/* One leg: hip -> knee -> foot. "offset" puts the two legs half a cycle
-   apart, so one steps forward while the other pushes back.
-   Returns how low the foot is, so the body can rest on the ground. */
-function drawLeg(leg, offset, standing) {
-  const rad = Math.PI / 180;
-  const cycle = phase + offset;
-  const thigh = (swing * STRIDE * Math.sin(cycle) + (1 - swing) * standing) * rad;
-  const shin = thigh - swing * KNEE * Math.max(0, Math.cos(cycle)) * rad;   // bend
-  const knee = [6 * Math.sin(thigh), -13 + 6 * Math.cos(thigh)];
-  const foot = [knee[0] + 6 * Math.sin(shin), knee[1] + 6 * Math.cos(shin)];
-  leg.setAttribute('points', `0,-13 ${knee} ${foot}`);
-  return foot[1];
-}
+// swiping on phones
+let startX = null;
+services.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+services.addEventListener('touchend', e => {
+  const moved = e.changedTouches[0].clientX - startX;
+  if (Math.abs(moved) > 40) move(moved < 0 ? 1 : -1);
+}, { passive: true });
 
-/* Runs once per screen refresh */
-function draw(now) {
-  startTime ??= now;
-  const target = getTarget(now);
-  progress ??= target;
-  const dt = Math.min(64, now - (lastTime ?? now));    // ms since last frame
-  lastTime = now;
-
-  // ease toward the target instead of jumping
-  const before = progress;
-  progress += (target - progress) * (1 - Math.exp(-dt / 90));
-  if (calm.matches || Math.abs(target - progress) < .0001) progress = target;
-
-  const moved = (progress - before) * 3 * STEP;        // pixels this frame
-  const moving = !calm.matches && Math.abs(moved) > .15;
-  if (moving) facing = Math.sign(moved);
-
-  // Legs follow distance, but never faster than MAX_PACE (the "glide")
-  if (moving) phase += Math.min(Math.abs(moved) * .16, dt * MAX_PACE);
-  swing += ((moving ? 1 : 0) - swing) * (1 - Math.exp(-dt / 200));   // settle gently
-  const angle = STRIDE * swing * Math.sin(phase);
-
-  // positions: the walker shifts left on narrow screens so the park fits
-  const width = el('road').clientWidth;
-  const x = width / 2 - Math.max(0, 202 - width / 2) * progress;
-  const distance = progress * 3 * STEP;
-  const size = width < 700 ? PHONE_SCALE : 1;
-  el('route').setAttribute('transform', `translate(${x - distance})`);
-  el('dogs').setAttribute('transform', `translate(${x - distance + 3 * STEP})`);
-  // legs take turns; arms swing opposite from the shoulder
-  const lowest = Math.max(drawLeg(el('legFront'), 0, 12), drawLeg(el('legBack'), Math.PI, -12));
-  // rest the lower foot on the ground, which gives a slight natural bob
-  el('walker').setAttribute('transform', `translate(${x + 20 * progress ** 8} ${(-2 - lowest) * size}) scale(${facing * size} ${size})`);
-  el('armFront').setAttribute('transform', `rotate(${-angle * .8} 0 -22)`);
-  el('armBack').setAttribute('transform', `rotate(${angle * .8} 0 -22)`);
-
-  for (const dog of document.querySelectorAll('.sizer')) dog.setAttribute('transform', `scale(${size})`);
-
-  requestAnimationFrame(draw);
-}
-requestAnimationFrame(draw);
+paint();
+services.classList.add('ready');
 </script>
 </body>
 </html>
